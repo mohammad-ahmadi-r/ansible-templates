@@ -1,3 +1,11 @@
+- name: Check Jenkins login works
+  uri:
+    url: "{{ jenkins_url }}/login"
+    user: "{{ jenkins_user }}"
+    password: "{{ jenkins_password }}"
+    force_basic_auth: yes
+    status_code: 200
+
 - name: Install the plugin
   jenkins_plugin:
     url_username: "{{ jenkins_user }}"
